@@ -1,0 +1,106 @@
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #f6f0e4;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #2a2620;
+  /* stop long-press menus and text selection on phones */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+#stage, #stage canvas {
+  position: fixed;
+  inset: 0;
+  display: block;
+  touch-action: none; /* no scrolling or zooming while painting */
+}
+
+/* ---------- first-time hint ---------- */
+.hint {
+  position: fixed;
+  left: 50%;
+  top: 42%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  text-align: center;
+  font-size: clamp(1.1rem, 4vw, 1.6rem);
+  letter-spacing: 0.02em;
+  color: rgba(42, 38, 32, 0.7);
+  pointer-events: none;
+  transition: opacity 0.8s ease;
+}
+.hint span { font-size: 0.7em; opacity: 0.75; }
+.hint.gone { opacity: 0; }
+
+/* ---------- toolbar ---------- */
+.toolbar {
+  position: fixed;
+  left: 50%;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 16px;
+  padding: 8px 12px;
+  max-width: calc(100vw - 16px);
+  background: rgba(255, 252, 245, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 28px;
+  box-shadow: 0 2px 14px rgba(60, 45, 20, 0.15);
+}
+
+.swatches, .actions { display: flex; gap: 8px; align-items: center; }
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.swatch {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--c);
+  border: 3px solid transparent;
+  box-shadow: inset 0 0 0 3px rgba(255, 252, 245, 0.9);
+}
+.swatch[aria-pressed="true"] { border-color: #2a2620; }
+
+.tool {
+  padding: 0 14px;
+  border-radius: 22px;
+  background: transparent;
+  color: #2a2620;
+  font-size: 0.95rem;
+}
+.tool:hover { background: rgba(42, 38, 32, 0.07); }
+.tool[aria-pressed="true"] { background: #2a2620; color: #fffcf5; }
+
+button:focus-visible {
+  outline: 3px solid #20346e;
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hint { transition: none; }
+}

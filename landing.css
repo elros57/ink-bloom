@@ -1,0 +1,257 @@
+:root {
+  --paper: #f6f0e4;
+  --ink: #1c1a1e;
+  --ink-soft: #4a443c;
+  --indigo: #20346e;
+  --vermilion: #c43626;
+  --moss: #3e603a;
+  --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.5;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#inkBg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.landing {
+  position: relative;
+  z-index: 1;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 0 24px calc(32px + env(safe-area-inset-bottom));
+}
+
+/* ---------- hero ---------- */
+.hero {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 48px 0;
+}
+
+.kicker {
+  margin: 0 0 4px;
+  font-size: 0.8rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(3.6rem, 15vw, 8rem);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+}
+
+.tagline {
+  margin: 14px 0 40px;
+  font-family: var(--serif);
+  font-size: clamp(1.3rem, 4.5vw, 1.9rem);
+  color: var(--ink-soft);
+}
+.tagline em { color: var(--indigo); }
+
+/* ---------- hold-to-begin button ---------- */
+.begin {
+  position: relative;
+  overflow: hidden;
+  width: min(280px, 80vw);
+  height: 72px;
+  border: 2px solid var(--ink);
+  border-radius: 36px;
+  background: rgba(255, 252, 245, 0.7);
+  color: var(--ink);
+  font: 600 1.15rem var(--sans);
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  transition: transform 0.2s ease;
+}
+.begin:active { transform: scale(0.98); }
+.begin:focus-visible { outline: 3px solid var(--indigo); outline-offset: 4px; }
+
+/* the ink that fills the button while you hold */
+.begin-ink {
+  position: absolute;
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  width: 340px;
+  height: 340px;
+  margin: -170px 0 0 -170px;
+  border-radius: 46% 54% 50% 50% / 52% 46% 54% 48%;
+  background: radial-gradient(circle, var(--ink) 0 55%, rgba(28, 26, 30, 0.85) 70%, rgba(28, 26, 30, 0) 72%);
+  transform: scale(var(--fill, 0));
+  pointer-events: none;
+}
+.begin-label {
+  position: relative;
+  mix-blend-mode: difference;
+  color: #f6f0e4;
+}
+
+.begin-help {
+  min-height: 1.5em;
+  margin: 14px 0 6px;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+.begin-help.nudge { color: var(--vermilion); }
+
+.skip {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  text-underline-offset: 3px;
+  padding: 10px;            /* bigger tap target */
+}
+.skip:focus-visible { outline: 3px solid var(--indigo); border-radius: 6px; }
+
+/* ---------- how it works ---------- */
+.how { padding: 24px 0 8px; }
+
+h2 {
+  margin: 0 0 28px;
+  text-align: center;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(1.8rem, 6vw, 2.6rem);
+}
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.steps li {
+  padding: 24px 20px;
+  border-radius: 20px;
+  background: rgba(255, 252, 245, 0.75);
+  box-shadow: 0 1px 10px rgba(60, 45, 20, 0.08);
+  text-align: center;
+}
+
+.steps h3 {
+  margin: 14px 0 4px;
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+.steps p { margin: 0; color: var(--ink-soft); }
+
+/* small ink marks as icons */
+.dot {
+  display: inline-block;
+  width: 56px;
+  height: 56px;
+  border-radius: 48% 52% 46% 54% / 55% 45% 55% 45%;
+}
+.dot-hold { background: radial-gradient(circle, var(--ink) 0 30%, rgba(28,26,30,.45) 55%, rgba(28,26,30,.08) 70%, transparent 72%); }
+.dot-drag {
+  border-radius: 0;
+  background:
+    radial-gradient(circle at 82% 50%, rgba(32,52,110,.8) 0 14%, rgba(32,52,110,.25) 26%, transparent 30%),
+    linear-gradient(transparent 44%, var(--indigo) 46% 54%, transparent 56%) 0 0 / 82% 100% no-repeat;
+}
+.dot-tilt {
+  background: radial-gradient(ellipse 60% 45% at 50% 62%, var(--vermilion) 0 40%, rgba(196,54,38,.3) 70%, transparent 74%);
+  transform: rotate(-14deg);
+}
+
+/* ---------- promise ---------- */
+.promise { padding: 48px 0 16px; text-align: center; }
+
+.promise ul {
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.promise li {
+  padding: 8px 16px;
+  border: 1px solid rgba(28, 26, 30, 0.25);
+  border-radius: 999px;
+  background: rgba(255, 252, 245, 0.6);
+  font-size: 0.95rem;
+}
+
+.keys { margin: 0; font-size: 0.9rem; color: var(--ink-soft); }
+kbd {
+  font: 0.8rem var(--sans);
+  padding: 2px 6px;
+  border: 1px solid rgba(28, 26, 30, 0.3);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: #fffcf5;
+}
+
+.foot {
+  margin-top: 56px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(28, 26, 30, 0.12);
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- ink flood when entering the app ---------- */
+.flood {
+  position: fixed;
+  left: var(--fx, 50%);
+  top: var(--fy, 50%);
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: 0 0 0 0 var(--paper);
+  transform: scale(0);
+  z-index: 10;
+  pointer-events: none;
+}
+.flood.go {
+  transition: transform 0.6s cubic-bezier(.5, 0, .2, 1);
+  transform: scale(400);
+}
+
+/* ---------- small screens ---------- */
+@media (max-width: 680px) {
+  .steps { grid-template-columns: 1fr; }
+  .steps li { display: grid; grid-template-columns: 56px 1fr; column-gap: 16px; text-align: left; align-items: center; }
+  .steps li .dot { grid-row: span 2; }
+  .steps h3 { margin: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .begin, .flood.go { transition: none; }
+}

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#f6f0e4">
+  <meta name="description" content="Ink Bloom: press and hold to let ink bloom across wet paper.">
+  <title>Ink Bloom · Paper</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.11.1/lib/p5.min.js"></script>
+</head>
+<body>
+  <main id="stage" aria-label="Ink Bloom canvas. Press and hold to bloom ink, drag to paint. Keyboard: hold Space to bloom."></main>
+
+  <p id="hint" class="hint">Press and hold to bloom ink<br><span>drag to paint · pause to pool</span></p>
+
+  <nav class="toolbar" aria-label="Ink Bloom tools">
+    <div class="swatches" role="group" aria-label="Ink colour">
+      <button class="swatch" data-ink="0" aria-pressed="true"  aria-label="Sumi black (1)" style="--c:#1c1a1e"></button>
+      <button class="swatch" data-ink="1" aria-pressed="false" aria-label="Indigo (2)"     style="--c:#20346e"></button>
+      <button class="swatch" data-ink="2" aria-pressed="false" aria-label="Vermilion (3)"  style="--c:#c43626"></button>
+      <button class="swatch" data-ink="3" aria-pressed="false" aria-label="Moss (4)"       style="--c:#3e603a"></button>
+    </div>
+    <div class="actions">
+      <button id="undoBtn"  class="tool" aria-label="Undo (Ctrl+Z)">Undo</button>
+      <button id="clearBtn" class="tool" aria-label="Clear the paper (can be undone)">Clear</button>
+      <button id="saveBtn"  class="tool" aria-label="Save as image (S)">Save</button>
+      <button id="tiltBtn"  class="tool" aria-pressed="false" aria-label="Tilt to drift wet ink" hidden>Tilt</button>
+      <button id="calmBtn"  class="tool" aria-pressed="false" aria-label="Calm mode: less motion">Calm</button>
+    </div>
+  </nav>
+
+  <div id="status" class="visually-hidden" role="status" aria-live="polite"></div>
+
+  <script src="sketch.js"></script>
+</body>
+</html>
