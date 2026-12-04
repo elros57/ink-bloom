@@ -74,6 +74,7 @@ Camera and microphone are processed on the device (MediaPipe, Web Audio); nothin
 - **Reduced motion:** follows the system "reduce motion" setting, and there's a **Calm** toggle that turns off tilt drift and shortens spreading.
 - **Colour:** the inks are named, not just shown as colours. The tool works the same whichever colour you choose.
 - **Undo for everything, including Clear,** so mistakes cost nothing.
+- **Home button** returns to the start page, and asks first if there's a painting that would be lost.
 
 ## 7. How I'm using Generative AI (LO1, LO4)
 
@@ -115,7 +116,7 @@ What I record: what they did, where they hesitated, quotes, and a 1–5 rating f
 
 | Date | Feedback / finding | Change made | AI prompt used (short) |
 |---|---|---|---|
-| | | | |
+| 4 Dec 2026 | No way to get back to the start page from the paper | Added a Home button that asks before discarding a painting | "add a Home button to the toolbar" |
 
 ## 11. Build and deploy
 
@@ -126,6 +127,6 @@ What I record: what they did, where they hesitated, quotes, and a 1–5 rating f
 ## 12. Ideas for later (if time)
 
 - Paper choices (rice paper, kraft, dark paper)
-- Home button and a time-lapse replay of how a painting was made
+- A time-lapse replay of how a painting was made
 
 Done: sound while holding, ink mixing, water brush, hands-free modes (Dec 2026).

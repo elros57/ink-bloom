@@ -639,6 +639,15 @@ async function setHandsFree(mode) {
 function setupUI() {
   document.querySelectorAll('.swatch').forEach((s) =>
     s.addEventListener('click', () => setInk(Number(s.dataset.ink))));
+  // Home: check first if there is a painting that would be lost
+  document.getElementById('homeBtn').addEventListener('click', (e) => {
+    if (undoStack.length > 0 &&
+        !window.confirm('Go back to the start page? Your painting will be lost unless you save it first.')) {
+      e.preventDefault();
+      return;
+    }
+    if (handsFree) handsFree.stop();   // switch off camera or microphone before leaving
+  });
   document.getElementById('undoBtn').addEventListener('click', undo);
   document.getElementById('clearBtn').addEventListener('click', clearPaper);
   document.getElementById('saveBtn').addEventListener('click', saveImage);

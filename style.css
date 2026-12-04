@@ -87,6 +87,13 @@ button {
   font-size: 0.95rem;
 }
 .tool:hover { background: rgba(42, 38, 32, 0.07); }
+a.tool {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+a.tool:focus-visible { outline: 3px solid #20346e; outline-offset: 2px; }
 .tool[aria-pressed="true"] { background: #2a2620; color: #fffcf5; }
 
 button:focus-visible {
