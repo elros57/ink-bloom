@@ -10,28 +10,54 @@
   <script src="https://cdn.jsdelivr.net/npm/p5@1.11.1/lib/p5.min.js"></script>
 </head>
 <body>
-  <main id="stage" aria-label="Ink Bloom canvas. Press and hold to bloom ink, drag to paint. Keyboard: hold Space to bloom."></main>
+  <main id="stage" aria-label="Ink Bloom canvas. Press and hold to bloom ink, drag to paint. Keyboard: hold Space to bloom. Press H for hands-free modes."></main>
 
-  <p id="hint" class="hint">Press and hold to bloom ink<br><span>drag to paint · pause to pool</span></p>
+  <p id="hint" class="hint">Press and hold to bloom ink<br><span>drag to paint · pause to pool · or try Hands-free</span></p>
+
+  <video id="cam" class="cam-src" playsinline muted aria-hidden="true"></video>
+  <canvas id="camView" class="cam" hidden role="img" aria-label="Camera preview with blurred background, used for hands-free tracking"></canvas>
+
+  <section id="hfPanel" class="hf-panel" hidden aria-labelledby="hfTitle">
+    <div class="hf-head">
+      <h2 id="hfTitle">Paint without touching</h2>
+      <button id="hfClose" class="hf-close" aria-label="Close hands-free panel">×</button>
+    </div>
+    <div class="hf-options" role="group" aria-label="Hands-free mode">
+      <button class="hf-option" data-mode="off"  aria-pressed="true">Off</button>
+      <button class="hf-option" data-mode="blow" aria-pressed="false">Blow</button>
+      <button class="hf-option" data-mode="hand" aria-pressed="false">Hand</button>
+      <button class="hf-option" data-mode="head" aria-pressed="false">Head</button>
+      <button class="hf-option" data-mode="tilt" aria-pressed="false">Tilt brush</button>
+    </div>
+    <p id="hfHelp" class="hf-help">Choose a way to paint without touching the screen.</p>
+    <label class="hf-cycle"><input type="checkbox" id="hfCycle"> Next ink colour for each bloom</label>
+    <p id="hfStatus" class="hf-status" aria-hidden="true"></p>
+    <p class="hf-privacy">Camera and microphone are processed on your device only. Nothing is recorded or uploaded.</p>
+  </section>
 
   <nav class="toolbar" aria-label="Ink Bloom tools">
-    <div class="swatches" role="group" aria-label="Ink colour">
+    <div class="swatches" role="group" aria-label="Ink">
       <button class="swatch" data-ink="0" aria-pressed="true"  aria-label="Sumi black (1)" style="--c:#1c1a1e"></button>
-      <button class="swatch" data-ink="1" aria-pressed="false" aria-label="Indigo (2)"     style="--c:#20346e"></button>
-      <button class="swatch" data-ink="2" aria-pressed="false" aria-label="Vermilion (3)"  style="--c:#c43626"></button>
-      <button class="swatch" data-ink="3" aria-pressed="false" aria-label="Moss (4)"       style="--c:#3e603a"></button>
+      <button class="swatch" data-ink="1" aria-pressed="false" aria-label="Indigo (2)"     style="--c:#1e48c4"></button>
+      <button class="swatch" data-ink="2" aria-pressed="false" aria-label="Vermilion (3)"  style="--c:#de3e28"></button>
+      <button class="swatch" data-ink="3" aria-pressed="false" aria-label="Moss (4)"       style="--c:#40843a"></button>
+      <button class="swatch swatch-water" data-ink="4" aria-pressed="false" aria-label="Water: softens and spreads ink (5)"></button>
     </div>
     <div class="actions">
       <button id="undoBtn"  class="tool" aria-label="Undo (Ctrl+Z)">Undo</button>
       <button id="clearBtn" class="tool" aria-label="Clear the paper (can be undone)">Clear</button>
       <button id="saveBtn"  class="tool" aria-label="Save as image (S)">Save</button>
       <button id="tiltBtn"  class="tool" aria-pressed="false" aria-label="Tilt to drift wet ink" hidden>Tilt</button>
+      <button id="soundBtn" class="tool" aria-pressed="true" aria-label="Sound (M)">Sound</button>
       <button id="calmBtn"  class="tool" aria-pressed="false" aria-label="Calm mode: less motion">Calm</button>
+      <button id="hfBtn"    class="tool" aria-expanded="false" aria-controls="hfPanel" aria-label="Hands-free modes (H)">Hands-free</button>
     </div>
   </nav>
 
   <div id="status" class="visually-hidden" role="status" aria-live="polite"></div>
 
+  <script src="sound.js"></script>
+  <script src="handsfree.js"></script>
   <script src="sketch.js"></script>
 </body>
 </html>

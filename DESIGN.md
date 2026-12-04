@@ -3,6 +3,8 @@
 **Project 3, Interaction Design (Specialist Diploma in Creative Technologist)**
 Author: Arulsagayam Arokiasamy · Built by vibe coding with Generative AI · Hosted on Vercel
 
+**Live link:** https://ink-bloom-gray.vercel.app · **Code:** https://github.com/elros57/ink-bloom
+
 ---
 
 ## 1. One-line idea
@@ -19,6 +21,23 @@ Press and hold, and ink blooms across wet paper. The longer you hold, the bigger
 | Drag | A brush stroke that is thick when slow and thin when fast | Lets people draw shapes, not just blots |
 | Pause mid-drag | Ink pools where you stopped | Ties drag back to the main hold action |
 | Tilt (phone) | Wet ink drifts downhill | Adds a physical, playful layer on phones |
+| Water (5th swatch) | Hold to push pigment outwards and lighten the middle; drag to smudge | Real watercolour behaviour; softens mistakes instead of erasing them |
+| Colour mixing | Inks multiply where they overlap (blue + red goes purple) | Feels like layered pigment, rewards experimenting |
+| Sound | A soft tone swells as the bloom grows, a "plip" on touch, a brush hiss on drag; each ink has its own note | Makes holding feel alive; sound never carries meaning on its own and can be muted |
+
+### Paint without touching (hands-free)
+
+The same hold action, triggered without a finger. A ring on the paper shows where the brush is.
+
+| Mode | Steer | Bloom | Best for |
+|---|---|---|---|
+| **Blow** | Mouse hover or arrow keys; otherwise each breath lands somewhere new | Blow or hum into the mic; louder = faster spread | Phone or laptop; echoes traditional straw-blown ink painting |
+| **Hand** (camera) | Move your hand | Pinch thumb and index finger; keep pinching and move to paint | Laptop webcam |
+| **Head** (camera) | Turn your head | Open your mouth; wider = faster | People who can't use their hands |
+| **Tilt brush** (phone) | Tilt the phone to roll the brush | Hold still for ~0.6 s (dwell), shown by a filling ring | One-handed or no-touch phone use |
+
+Option: "Next ink colour for each bloom", so colours change without touching anything.
+Camera and microphone are processed on the device (MediaPipe, Web Audio); nothing is recorded or uploaded. The camera preview blurs the background so only the person is sharp, which protects privacy when demoing or screen-recording.
 
 ## 3. Who it's for
 
@@ -40,6 +59,7 @@ Press and hold, and ink blooms across wet paper. The longer you hold, the bigger
 | Hold | Touch and hold | Mouse press and hold, or **Space** |
 | Drag | Finger | Mouse |
 | Tilt | Device motion (opt-in button; iPhone asks permission) | Not available, so the button is hidden |
+| Hands-free | Blow, Hand, Head, Tilt brush | Blow, Hand, Head (Tilt brush hidden) |
 | Layout | Full-screen canvas, toolbar at the bottom within thumb reach, safe-area aware | Same, toolbar centred |
 | Bloom size | Scales to the screen's shorter side | Same |
 
@@ -47,7 +67,9 @@ Press and hold, and ink blooms across wet paper. The longer you hold, the bigger
 
 - **No fail state and no speed requirement.** Works one-handed.
 - **Large controls:** toolbar buttons are at least 44 × 44 px.
-- **Keyboard:** Space = hold, 1–4 = ink colour, Ctrl/Cmd+Z = undo, S = save.
+- **Keyboard:** Space = hold, 1–4 = ink colour, 5 = water, Ctrl/Cmd+Z = undo, S = save, M = sound, H = hands-free panel, arrow keys = aim the hands-free brush, Esc = close panel / stop hands-free.
+- **Hands-free modes** let people with limited hand movement paint by breath, head movement or tilt.
+- **Sound is optional:** it adds feeling but never information, it remembers if you muted it, and the mute button is always visible.
 - **Screen readers:** buttons have labels, and changes ("Ink: Indigo", "Undone") are announced in a live region.
 - **Reduced motion:** follows the system "reduce motion" setting, and there's a **Calm** toggle that turns off tilt drift and shortens spreading.
 - **Colour:** the inks are named, not just shown as colours. The tool works the same whichever colour you choose.
@@ -69,7 +91,9 @@ Project 3/
 ├── landing.js    background blooms + hold-to-begin button
 ├── app.html      the ink canvas + toolbar
 ├── style.css     canvas page layout, toolbar, safe areas
-├── sketch.js     p5.js sketch (Bloom class, input, tilt, undo)
+├── sketch.js     p5.js sketch (Bloom class, input, mixing, water, tilt, undo)
+├── sound.js      InkSound class: swelling tone, droplet, brush hiss (Web Audio)
+├── handsfree.js  HandsFree class: blow, hand, head and tilt-brush modes
 └── DESIGN.md     this file: design intent, testing, iteration log
 ```
 
@@ -83,7 +107,7 @@ Three rounds, at least 3 people each, on both phone and laptop.
 |---|---|---|---|
 | 1 | Week 2 | First impressions | Give no instructions. Do they discover hold? Drag? How long until the first bloom? |
 | 2 | Week 3 | Feel and controls | "Make something you'd keep." Can they undo, change ink and save? What feels slow or fake? |
-| 3 | Week 4 | Accessibility | Keyboard only; reduced motion; an older user; one-handed on a phone |
+| 3 | Week 4 | Accessibility | Keyboard only; reduced motion; an older user; one-handed on a phone; each hands-free mode (can they make a bloom without touching, within 30 s, without help?) |
 
 What I record: what they did, where they hesitated, quotes, and a 1–5 rating for "calm" and "fun".
 
@@ -101,6 +125,7 @@ What I record: what they did, where they hesitated, quotes, and a 1–5 rating f
 
 ## 12. Ideas for later (if time)
 
-- Soft sound that swells while holding
-- Paper choices (rice paper, kraft)
-- Ink that mixes when two colours touch
+- Paper choices (rice paper, kraft, dark paper)
+- Home button and a time-lapse replay of how a painting was made
+
+Done: sound while holding, ink mixing, water brush, hands-free modes (Dec 2026).

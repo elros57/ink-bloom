@@ -59,6 +59,7 @@ html, body {
 }
 
 .swatches, .actions { display: flex; gap: 8px; align-items: center; }
+.actions { flex-wrap: wrap; justify-content: center; gap: 4px 6px; }
 
 button {
   font: inherit;
@@ -103,4 +104,95 @@ button:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   .hint { transition: none; }
+}
+
+/* ---------- water swatch ---------- */
+.swatch-water {
+  background:
+    radial-gradient(circle at 38% 34%, rgba(255, 255, 255, 0.95) 0 12%, transparent 14%),
+    radial-gradient(circle at 50% 55%, #d6e6f2 0 45%, #a9c5dc 70%, #8fb0cc 100%);
+}
+
+/* ---------- toolbar: hands-free button when a mode is on ---------- */
+#hfBtn.on { background: #20346e; color: #fffcf5; }
+
+/* ---------- hands-free panel ---------- */
+.hf-panel {
+  position: fixed;
+  left: 50%;
+  bottom: calc(96px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(420px, calc(100vw - 24px));
+  max-height: calc(100vh - 140px);
+  overflow-y: auto;
+  padding: 14px 16px 12px;
+  background: rgba(255, 252, 245, 0.96);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 20px;
+  box-shadow: 0 4px 24px rgba(60, 45, 20, 0.2);
+  z-index: 5;
+}
+.hf-panel[hidden] { display: none; }
+
+.hf-head { display: flex; align-items: center; justify-content: space-between; }
+.hf-head h2 { margin: 0; font-size: 1.05rem; }
+.hf-close {
+  background: transparent;
+  font-size: 1.6rem;
+  line-height: 1;
+  border-radius: 50%;
+  color: #2a2620;
+}
+.hf-close:hover { background: rgba(42, 38, 32, 0.07); }
+
+.hf-options { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.hf-option {
+  flex: 1 1 auto;
+  padding: 0 14px;
+  border-radius: 22px;
+  border: 1.5px solid rgba(42, 38, 32, 0.35);
+  background: transparent;
+  color: #2a2620;
+  font-size: 0.95rem;
+}
+.hf-option[aria-pressed="true"] { background: #2a2620; border-color: #2a2620; color: #fffcf5; }
+.hf-option:disabled { opacity: 0.5; cursor: progress; }
+
+.hf-help { margin: 4px 0 10px; font-size: 0.92rem; color: #4a443c; }
+.hf-cycle { display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 0.92rem; cursor: pointer; }
+.hf-cycle input { width: 22px; height: 22px; accent-color: #20346e; }
+.hf-status { margin: 4px 0; min-height: 1.3em; font-size: 0.9rem; font-weight: 600; color: #20346e; }
+.hf-privacy { margin: 6px 0 0; font-size: 0.78rem; color: #6a6258; }
+
+/* ---------- camera preview ---------- */
+/* The raw video is only a source for tracking: kept off-screen, never shown */
+.cam-src {
+  position: fixed;
+  left: -10000px;
+  top: 0;
+  width: 320px;
+  height: 240px;
+  opacity: 0;
+  pointer-events: none;
+}
+/* What people see: a canvas with the room blurred and only the person sharp */
+.cam {
+  position: fixed;
+  top: calc(12px + env(safe-area-inset-top));
+  right: 12px;
+  width: min(160px, 32vw);
+  border-radius: 14px;
+  transform: scaleX(-1);          /* mirror, so moving right moves right */
+  box-shadow: 0 2px 12px rgba(60, 45, 20, 0.25);
+  opacity: 0.85;
+  pointer-events: none;
+  z-index: 4;
+}
+.cam[hidden] { display: none; }
+
+/* phones: let the toolbar use the full width so buttons need fewer rows */
+@media (max-width: 520px) {
+  .toolbar { width: calc(100vw - 16px); padding: 8px 6px; gap: 6px; }
+  .tool { padding: 0 10px; }
 }
