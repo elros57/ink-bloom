@@ -33,23 +33,33 @@ class HandsFree {
   get dwellProgress() { return Math.min(this.still / DWELL_FRAMES, 1); }
 
   async setMode(mode) {
+    // iPhones and Safari only allow audio and motion to start straight after a
+    // tap, so start those now, before any waiting
+    let micCtx = null, motion = null;
+    if (mode === 'blow') {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) { micCtx = new AC(); micCtx.resume(); }
+    }
+    if (mode === 'tilt') motion = enableMotion();
+
     await this.stop();
     if (mode === 'off') {
       this.onStatus('Hands-free off');
       return true;
     }
     this.tx = this.x = width / 2;
-    this.ty = this.y = height / 2;
+    this.ty = this.y = height * 0.4;   // above the toolbar and panel
     try {
-      if (mode === 'blow') await this.startMic();
+      if (mode === 'blow') await this.startMic(micCtx);
       else if (mode === 'hand' || mode === 'head') await this.startCamera(mode);
       else if (mode === 'tilt') {
-        const ok = await enableMotion();
-        if (!ok) throw new Error('Tilt brush needs motion permission.');
+        const ok = await motion;
+        if (!ok) throw new Error('Tilt brush needs motion permission. On iPhone, tap Tilt brush again and choose Allow.');
       }
       this.mode = mode;
       return true;
     } catch (err) {
+      if (micCtx && micCtx !== this.micCtx) { try { micCtx.close(); } catch (e) { /* ignore */ } }
       await this.stop();
       const denied = err && (err.name === 'NotAllowedError' || err.name === 'SecurityError');
       const offline = err && /fetch|import|network|load/i.test(err.message || '');
@@ -104,7 +114,7 @@ class HandsFree {
   }
 
   // ---------------- blow ----------------
-  async startMic() {
+  async startMic(ctx) {
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
       throw new Error('This browser cannot use the microphone.');
     }
@@ -112,7 +122,8 @@ class HandsFree {
       audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
     });
     const AC = window.AudioContext || window.webkitAudioContext;
-    this.micCtx = new AC();
+    this.micCtx = ctx || new AC();
+    if (this.micCtx.state === 'suspended') this.micCtx.resume();
     const src = this.micCtx.createMediaStreamSource(this.stream);
     this.analyser = this.micCtx.createAnalyser();
     this.analyser.fftSize = 1024;
@@ -127,6 +138,7 @@ class HandsFree {
 
   updateBlow() {
     if (!this.analyser) return;
+    if (this.micCtx.state === 'suspended') this.micCtx.resume();
     this.analyser.getFloatTimeDomainData(this.buf);
     let sum = 0;
     for (let i = 0; i < this.buf.length; i++) sum += this.buf[i] * this.buf[i];
@@ -140,7 +152,7 @@ class HandsFree {
       if (this.floorFrames === 60) this.onStatus('Ready: blow or hum to bloom.');
       return;
     }
-    const on = Math.max(0.035, this.floor * 4);
+    const on = Math.max(0.02, this.floor * 4);   // low enough for a gentle hum
     const off = on * 0.55;
 
     if (!this.active && this.level > on) {

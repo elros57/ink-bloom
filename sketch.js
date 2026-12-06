@@ -9,6 +9,7 @@ const INKS = [
   { name: 'Vermilion',  rgb: [222, 62, 40], note: 164.81 },
   { name: 'Moss',       rgb: [64, 132, 58], note: 196.0 },
   { name: 'Water',      water: true,        note: 220.0 },
+  { name: 'Your colour', rgb: null, picked: true, note: 246.94 },  // picked from the camera
 ];
 const UNDO_LIMIT = 12;
 const DRAG_THRESHOLD = 6;   // px moved before a hold becomes a drag
@@ -28,6 +29,7 @@ let cycleInks = false;      // hands-free option: next colour for each bloom
 
 const sound = new InkSound();
 let handsFree;              // created in setup (needs announce)
+let picker;                 // camera colour picker (picker.js)
 
 const pointer = {
   down: false, id: null,
@@ -214,12 +216,14 @@ function setup() {
   el.addEventListener('contextmenu', (e) => e.preventDefault());
 
   handsFree = new HandsFree(announce);
+  picker = new ColourPicker(usePickedColour);
   setupUI();
 }
 
 function draw() {
   // Hands-free: the sensor decides where the brush is and whether it blooms
-  if (handsFree.mode !== 'off') driveHandsFree();
+  // (paused while the colour picker is open)
+  if (handsFree.mode !== 'off' && !picker.isOpen) driveHandsFree();
 
   // Pause mid-drag → ink pools where the brush stopped
   if (pointer.down && pointer.mode === 'drag' && !holdBloom &&
@@ -460,6 +464,7 @@ function onPointerUp(e) {
 
 // ---------------- keyboard ----------------
 window.addEventListener('keydown', (e) => {
+  if (picker && picker.isOpen) return;     // the picker handles its own keys
   if (e.target.closest && e.target.closest('.hf-panel') && e.key !== 'Escape') return;
   if (e.code === 'Space' && !e.repeat && !pointer.down) {
     e.preventDefault();
@@ -489,6 +494,8 @@ window.addEventListener('keydown', (e) => {
     else if (handsFree.mode !== 'off') setHandsFree('off');
   } else if (['1', '2', '3', '4', '5'].includes(e.key)) {
     setInk(Number(e.key) - 1);
+  } else if (e.key === '6') {
+    pickSwatch();
   }
 });
 
@@ -585,6 +592,37 @@ const HF_HELP = {
   tilt: 'Tilt the phone to roll the brush. Hold still for a moment and ink blooms where it rests.',
 };
 
+// The 6th swatch: first tap opens the camera picker; later taps choose
+// the picked colour, and a tap while it is chosen picks a new one.
+function pickSwatch() {
+  if (!INKS[5].rgb || inkIndex === 5) return openPicker();
+  setInk(5);
+  announce('Ink: your colour. Tap it again to pick a new one.');
+}
+
+function openPicker() {
+  if (pointer.down) endStroke();
+  togglePanel(false);
+  // The camera can only be used by one thing at a time on most phones
+  if (handsFree.mode === 'hand' || handsFree.mode === 'head') {
+    setHandsFree('off');
+    announce('Hands-free camera turned off while picking a colour');
+  }
+  picker.open();
+}
+
+function usePickedColour(rgb) {
+  // A touch deeper, so light colours still show when layered on paper
+  INKS[5].rgb = rgb.map((v) => Math.round(v * 0.9));
+  const sw = document.querySelector('.swatch[data-ink="5"]');
+  sw.style.setProperty('--c', `rgb(${rgb.join(',')})`);
+  sw.classList.add('has-colour');
+  sw.setAttribute('aria-label', `Your colour, picked from the camera: red ${rgb[0]}, green ${rgb[1]}, blue ${rgb[2]}. Tap again to pick a new one (6)`);
+  setInk(5, true);
+  const light = rgb[0] + rgb[1] + rgb[2] > 600;
+  announce(light ? 'Colour picked. Very light colours show softly on the paper.' : 'Colour picked: now painting with your colour');
+}
+
 function setInk(i, quiet = false) {
   inkIndex = i;
   document.querySelectorAll('.swatch').forEach((s) =>
@@ -630,6 +668,8 @@ async function setHandsFree(mode) {
   hfBtn.textContent = finalMode === 'off' ? 'Hands-free' : label;   // short, so the toolbar fits on phones
   hfBtn.setAttribute('aria-label', finalMode === 'off' ? 'Hands-free modes (H)' : 'Hands-free: ' + label + ' on (H)');
   if (!ok) document.getElementById('hfHelp').textContent = HF_HELP.off;
+  // Close the panel once a mode is running, so the brush ring isn't hidden behind it
+  if (ok && finalMode !== 'off') setTimeout(() => togglePanel(false), 1800);
   if (finalMode !== 'off' && !hasInteracted) {
     hasInteracted = true;
     document.getElementById('hint').classList.add('gone');
@@ -638,7 +678,9 @@ async function setHandsFree(mode) {
 
 function setupUI() {
   document.querySelectorAll('.swatch').forEach((s) =>
-    s.addEventListener('click', () => setInk(Number(s.dataset.ink))));
+    s.addEventListener('click', () => {
+      if (Number(s.dataset.ink) === 5) pickSwatch(); else setInk(Number(s.dataset.ink));
+    }));
   // Home: check first if there is a painting that would be lost
   document.getElementById('homeBtn').addEventListener('click', (e) => {
     if (undoStack.length > 0 &&
@@ -684,7 +726,16 @@ function setupUI() {
   cycle.addEventListener('change', () => { cycleInks = cycle.checked; });
 }
 
+let toastTimer = null;
 function announce(msg) {
+  // Visible message at the top, so feedback shows even with the panel closed
+  const toast = document.getElementById('toast');
+  if (toast) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+  }
   const s = document.getElementById('status');
   s.textContent = '';
   setTimeout(() => { s.textContent = msg; }, 30);

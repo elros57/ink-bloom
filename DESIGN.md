@@ -23,6 +23,7 @@ Press and hold, and ink blooms across wet paper. The longer you hold, the bigger
 | Tilt (phone) | Wet ink drifts downhill | Adds a physical, playful layer on phones |
 | Water (5th swatch) | Hold to push pigment outwards and lighten the middle; drag to smudge | Real watercolour behaviour; softens mistakes instead of erasing them |
 | Colour mixing | Inks multiply where they overlap (blue + red goes purple) | Feels like layered pigment, rewards experimenting |
+| Pick a colour (6th swatch) | Point the camera at anything; the screen fills with that colour and "Use this colour" makes it an ink. Switch front/back camera | Brings the real world into the painting; built from the class colour-picker exercise (centre sampling, camera switching, black/white text by brightness), improved with an averaged sample, mirrored front camera, labels and a blocked-camera message |
 | Sound | A soft tone swells as the bloom grows, a "plip" on touch, a brush hiss on drag; each ink has its own note | Makes holding feel alive; sound never carries meaning on its own and can be muted |
 
 ### Paint without touching (hands-free)
@@ -67,7 +68,7 @@ Camera and microphone are processed on the device (MediaPipe, Web Audio); nothin
 
 - **No fail state and no speed requirement.** Works one-handed.
 - **Large controls:** toolbar buttons are at least 44 × 44 px.
-- **Keyboard:** Space = hold, 1–4 = ink colour, 5 = water, Ctrl/Cmd+Z = undo, S = save, M = sound, H = hands-free panel, arrow keys = aim the hands-free brush, Esc = close panel / stop hands-free.
+- **Keyboard:** Space = hold, 1–4 = ink colour, 5 = water, 6 = pick a colour from the camera, Ctrl/Cmd+Z = undo, S = save, M = sound, H = hands-free panel, arrow keys = aim the hands-free brush, Esc = close panel / stop hands-free.
 - **Hands-free modes** let people with limited hand movement paint by breath, head movement or tilt.
 - **Sound is optional:** it adds feeling but never information, it remembers if you muted it, and the mute button is always visible.
 - **Screen readers:** buttons have labels, and changes ("Ink: Indigo", "Undone") are announced in a live region.
@@ -95,6 +96,7 @@ Project 3/
 ├── sketch.js     p5.js sketch (Bloom class, input, mixing, water, tilt, undo)
 ├── sound.js      InkSound class: swelling tone, droplet, brush hiss (Web Audio)
 ├── handsfree.js  HandsFree class: blow, hand, head and tilt-brush modes
+├── picker.js     ColourPicker class: pick an ink colour from the camera
 └── DESIGN.md     this file: design intent, testing, iteration log
 ```
 
@@ -117,6 +119,8 @@ What I record: what they did, where they hesitated, quotes, and a 1–5 rating f
 | Date | Feedback / finding | Change made | AI prompt used (short) |
 |---|---|---|---|
 | 4 Dec 2026 | No way to get back to the start page from the paper | Added a Home button that asks before discarding a painting | "add a Home button to the toolbar" |
+| 6 Dec 2026 | Hands-free "not working" when I tried it | Found 4 causes: on iPhone/Safari audio and motion must start right after the tap (fixed); the brush ring started behind the panel (panel now closes itself, brush starts higher); messages only showed inside the panel (added a message bar at the top); gentle humming was below the trigger level (lowered) | "ink-bloom handsfree not working, debug the app" |
+| 6 Dec 2026 | Wanted to bring real-world colours in | Added a camera colour picker as a 6th ink, based on the class colour-picker exercise | "use the code as reference" |
 
 ## 11. Build and deploy
 

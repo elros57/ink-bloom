@@ -42,6 +42,7 @@
       <button class="swatch" data-ink="2" aria-pressed="false" aria-label="Vermilion (3)"  style="--c:#de3e28"></button>
       <button class="swatch" data-ink="3" aria-pressed="false" aria-label="Moss (4)"       style="--c:#40843a"></button>
       <button class="swatch swatch-water" data-ink="4" aria-pressed="false" aria-label="Water: softens and spreads ink (5)"></button>
+      <button class="swatch swatch-pick" data-ink="5" aria-pressed="false" aria-label="Pick a colour from the camera (6)"></button>
     </div>
     <div class="actions">
       <a id="homeBtn" class="tool" href="index.html" aria-label="Home: back to the start page">Home</a>
@@ -55,10 +56,27 @@
     </div>
   </nav>
 
+  <section id="picker" class="picker" hidden role="dialog" aria-modal="true" aria-labelledby="pickerTitle">
+    <h2 id="pickerTitle">Pick a colour from the camera</h2>
+    <p class="picker-tip">Point the ring at anything: a flower, a shirt, the sky.</p>
+    <div class="picker-view">
+      <video id="pickVideo" playsinline muted aria-label="Camera view"></video>
+      <span class="picker-ring" aria-hidden="true"></span>
+    </div>
+    <p id="pickValue" class="picker-value" aria-live="polite">Starting camera…</p>
+    <div class="picker-actions">
+      <button id="pickSwitch" class="pick-btn">Switch camera</button>
+      <button id="pickUse" class="pick-btn primary" disabled>Use this colour</button>
+      <button id="pickCancel" class="pick-btn">Cancel</button>
+    </div>
+  </section>
+
+  <div id="toast" class="toast" aria-hidden="true"></div>
   <div id="status" class="visually-hidden" role="status" aria-live="polite"></div>
 
   <script src="sound.js"></script>
   <script src="handsfree.js"></script>
+  <script src="picker.js"></script>
   <script src="sketch.js"></script>
 </body>
 </html>

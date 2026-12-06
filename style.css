@@ -203,3 +203,99 @@ button:focus-visible {
   .toolbar { width: calc(100vw - 16px); padding: 8px 6px; gap: 6px; }
   .tool { padding: 0 10px; }
 }
+
+/* ---------- toast: short visible messages at the top ---------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  top: calc(14px + env(safe-area-inset-top));
+  transform: translate(-50%, -8px);
+  max-width: min(460px, calc(100vw - 32px));
+  padding: 10px 16px;
+  border-radius: 18px;
+  background: rgba(42, 38, 32, 0.88);
+  color: #fffcf5;
+  font-size: 0.92rem;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 8;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- 6th swatch: pick a colour from the camera ---------- */
+.swatch-pick {
+  background: conic-gradient(#e0483a, #e8b23a, #5bb04a, #3a8fd0, #8b5ad0, #e0483a);
+  position: relative;
+}
+.swatch-pick::after {               /* small camera dot, so it reads as "pick" */
+  content: "";
+  position: absolute;
+  inset: 13px;
+  border-radius: 50%;
+  background: #fffcf5;
+  box-shadow: inset 0 0 0 4px #2a2620;
+}
+.swatch-pick.has-colour { background: var(--c); }
+.swatch-pick.has-colour::after { inset: 15px; opacity: 0.85; }
+
+/* ---------- colour picker overlay ---------- */
+.picker {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));
+  background: #2a2620;               /* replaced by the live colour */
+  color: #fffcf5;
+  text-align: center;
+  transition: background-color 0.15s linear;
+}
+.picker[hidden] { display: none; }
+.picker.on-bright { color: #1c1a1e; }
+.picker h2 { margin: 0; font-size: 1.2rem; }
+.picker-tip { margin: 0; font-size: 0.92rem; opacity: 0.85; }
+
+.picker-view {
+  position: relative;
+  width: min(420px, 86vw);
+  aspect-ratio: 4 / 3;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #000;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+}
+.picker-view video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.picker-view video.mirrored { transform: scaleX(-1); }
+.picker-ring {                       /* shows the area being sampled */
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.6);
+}
+
+.picker-value { margin: 4px 0; font: 600 1.1rem ui-monospace, Menlo, Consolas, monospace; min-height: 1.4em; }
+
+.picker-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.pick-btn {
+  padding: 0 18px;
+  border-radius: 22px;
+  border: 2px solid currentColor;
+  background: rgba(255, 252, 245, 0.15);
+  color: inherit;
+  font-size: 1rem;
+}
+.pick-btn.primary { background: #fffcf5; color: #1c1a1e; border-color: #fffcf5; }
+.picker.on-bright .pick-btn.primary { background: #1c1a1e; color: #fffcf5; border-color: #1c1a1e; }
+.pick-btn:disabled { opacity: 0.5; cursor: default; }
+.pick-btn:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
